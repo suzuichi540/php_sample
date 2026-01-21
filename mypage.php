@@ -1,4 +1,15 @@
 <?php
+
+// ログの取得設定
+ini_set('display_errors', 'on');
+error_reporting(E_ALL);
+
+// セッション開始
+session_start();
+
+
+
+
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -74,24 +85,39 @@
     <a href="#" style="color:#fff;">ログアウト</a>
 </header>
 
-<main>
-    <section class="card profile">
-        <div class="avatar"></div>
-        <div>
-            <div><strong>山田 太郎</strong></div>
-            <div>taro.yamada@example.com</div>
-        </div>
-    </section>
 
-    <section class="card menu">
-        <ul>
-            <li><a href="#">プロフィール編集</a></li>
-            <li><a href="#">パスワード変更</a></li>
-            <li><a href="#">利用履歴</a></li>
-            <li><a href="#">設定</a></li>
-        </ul>
-    </section>
-</main>
+<!-- ログイン済み  -->
+<?php if(empty($_SESSION['login'])) { ?>
+
+        申し訳ありません。ログインしてないと見れません。
+
+<?php } else { ?>
+
+    <main>
+        <section class="card profile">
+            <div class="avatar"></div>
+            <div>
+                <div><strong>山田 太郎</strong></div>
+                <div>taro.yamada@example.com</div>
+            </div>
+        </section>
+
+        <section class="card menu">
+            <ul>
+                <li><a href="#">プロフィール編集</a></li>
+                <li><a href="#">パスワード変更</a></li>
+                <li><a href="#">利用履歴</a></li>
+                <li><a href="#">設定</a></li>
+            </ul>
+        </section>
+    </main>
+
+<?php } ?>
+
+<!-- 未ログイン -->
+
+
+
 
 <footer>
     © 2026 Service Name

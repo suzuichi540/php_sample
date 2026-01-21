@@ -67,7 +67,11 @@ if (!empty($_POST)) {
 
             // 検索結果に応じて処理を分ける
             if(!empty($result)){
-                // セッション保持
+                // セッションを呼び出す
+                session_start();
+
+                // セッションに値を代入
+                $_SESSION['login'] = true;
 
                 // マイページへ遷移
                 header('Location:mypage.php');
@@ -75,6 +79,9 @@ if (!empty($_POST)) {
                 $err_msg['common'] = error_login;
             }
         }
+
+
+
     }
 }
 
